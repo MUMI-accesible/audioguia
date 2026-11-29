@@ -1,0 +1,245 @@
+/* MuMi · guía accesible
+   Paleta: negro #060606, blanco #FFFFFF, rojo de marca #E74A42,
+   rojo funcional #C83F3A (4,98:1 sobre blanco, cumple WCAG AA).
+   Open Runde: poné los .woff2 en tipos/ y descomentá los tres bloques. */
+
+/* Open Runde — quitá esta línea de arriba y el cierre de abajo para activarla
+@font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+*/
+
+:root{
+  --negro:#060606; --blanco:#fff;
+  --rojo:#C83F3A; --rojo-vivo:#E74A42;
+  --gris-txt:#4A4A4A; --gris-linea:#E3E1DE; --gris-fondo:#F7F6F4;
+  --tipo:"Open Runde", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ancho:48rem; --medida:36em; --radio:4px;
+  /* una sola escala de espaciado para toda la página */
+  --s1:.35rem; --s2:.75rem; --s3:1.2rem; --s4:2rem; --s5:3rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:4.5rem}
+body{margin:0; background:var(--blanco); color:var(--negro);
+  font-family:var(--tipo); font-size:1.0625rem; line-height:1.62; -webkit-font-smoothing:antialiased}
+img{max-width:100%; display:block}
+h1,h2,h3,h4,h5{line-height:1.14; margin:0; text-wrap:balance}
+p{margin:0 0 var(--s2); max-width:var(--medida)}
+p:last-child{margin-bottom:0}
+a{color:var(--rojo)}
+:focus-visible{outline:3px solid var(--rojo); outline-offset:3px; border-radius:2px}
+
+.envol{width:100%; max-width:var(--ancho); margin-inline:auto; padding-inline:1.15rem}
+.saltar{position:absolute; left:.6rem; top:-4rem; z-index:50; background:var(--negro); color:#fff;
+  padding:.7rem 1rem; border-radius:var(--radio); text-decoration:none; transition:top .12s}
+.saltar:focus{top:.6rem}
+
+/* ---------------- cabecera ---------------- */
+.cab{border-bottom:1px solid var(--gris-linea)}
+.cab-fila{display:flex; align-items:center; justify-content:space-between; gap:var(--s3); padding-block:.9rem}
+.marca{display:flex; align-items:center; gap:.6rem; margin:0; max-width:none}
+.iso{width:2.1rem; height:auto; flex:none; color:var(--negro)}
+.marca-txt{margin:0; max-width:none; font-size:.76rem; line-height:1.22; color:var(--gris-txt)}
+.marca-txt strong{display:block; font-size:1.38rem; font-weight:700; letter-spacing:-.04em; color:var(--negro)}
+.idiomas{display:flex; gap:.3rem; flex:none}
+.lang{font:inherit; font-size:.78rem; font-weight:700; letter-spacing:.07em; padding:.42rem .62rem;
+  border:1px solid var(--gris-linea); background:#fff; color:var(--gris-txt); border-radius:var(--radio); cursor:pointer}
+.lang:hover{border-color:var(--negro); color:var(--negro)}
+.lang[aria-current="true"]{background:var(--negro); border-color:var(--negro); color:#fff}
+
+/* ---------------- navegación ---------------- */
+.nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95);
+  backdrop-filter:saturate(1.6) blur(8px); border-bottom:1px solid var(--gris-linea)}
+.nav-fila{display:flex; gap:.25rem; overflow-x:auto; scrollbar-width:none; padding-block:.5rem}
+.nav-fila::-webkit-scrollbar{display:none}
+.nav a{flex:none; text-decoration:none; color:var(--negro); font-weight:500; font-size:.92rem;
+  padding:.45rem .8rem; border-radius:999px; white-space:nowrap}
+.nav a:hover{background:var(--gris-fondo)}
+
+/* ---------------- jerarquía ---------------- */
+.hero{padding-block:var(--s5) var(--s3)}
+h1{font-size:clamp(2.1rem,8.5vw,3.25rem); font-weight:700; letter-spacing:-.04em}
+.entrada{font-size:1.08rem; color:var(--gris-txt); margin-top:var(--s3)}
+.bloque{padding-block:var(--s5)}
+.bloque.gris{background:var(--gris-fondo); border-block:1px solid var(--gris-linea)}
+h2{font-size:clamp(1.55rem,5.5vw,2.15rem); font-weight:700; letter-spacing:-.033em;
+  padding-top:.9rem; border-top:4px solid var(--rojo-vivo); display:inline-block}
+h3{font-size:1.3rem; font-weight:600; letter-spacing:-.022em}
+h4.rotulo{font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--rojo); margin:var(--s4) 0 var(--s2)}
+h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
+
+/* ---------------- ficha de datos ---------------- */
+.ficha{display:grid; gap:0 var(--s4); margin:var(--s4) 0 0; padding:0}
+.ficha > div{border-top:2px solid var(--negro); padding:.7rem 0 var(--s3)}
+.ficha dt{font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--rojo)}
+.ficha dd{margin:.3rem 0 0; font-size:1rem; line-height:1.5; max-width:22em}
+@media (min-width:620px){ .ficha{grid-template-columns:1fr 1fr} }
+@media (min-width:900px){ .ficha.cuatro{grid-template-columns:repeat(3,1fr)} }
+
+/* ---------------- chips y pictogramas ---------------- */
+.chips{display:flex; flex-wrap:wrap; gap:.35rem; margin:var(--s2) 0 0; max-width:none}
+.chip{font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:.28rem .58rem; border-radius:999px; border:1px solid var(--gris-linea); color:var(--gris-txt); background:#fff}
+.chip.acc{border-color:var(--rojo); color:var(--rojo)}
+.chip.ojo{border-color:#8a6d00; color:#6f5700}
+.cab-sala{display:flex; align-items:center; gap:.85rem; margin-bottom:var(--s3)}
+.cab-sala > div{min-width:0}
+.cab-sala h3{margin:0}
+.pic{flex:none; width:3rem; height:3rem; border-radius:9px; background:var(--negro); display:grid; place-items:center}
+.pic img{width:62%; height:62%; object-fit:contain}
+
+/* ---------------- salas ---------------- */
+.sala{background:#fff; border:1px solid var(--gris-linea); border-radius:10px;
+  padding:var(--s4) 1.15rem; margin-top:var(--s4)}
+.sala:first-of-type{margin-top:var(--s4)}
+.muestra{font-weight:600; font-size:1.1rem; letter-spacing:-.018em; margin-bottom:var(--s2)}
+.muestra-fila{display:grid; gap:var(--s3); margin-top:0}
+.afiche{margin:0; max-width:21rem; margin-left:auto}
+.afiche img{width:100%; border-radius:var(--radio); background:var(--gris-fondo)}
+
+/* ---------------- carrusel ---------------- */
+.car{margin:0}
+.pista{display:flex; gap:.7rem; margin:0; padding:0; list-style:none;
+  overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  scrollbar-width:none; overscroll-behavior-x:contain}
+.pista::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%; scroll-snap-align:center; min-width:0}
+.slide img, .foto-sola img{width:100%; aspect-ratio:4/3; object-fit:cover;
+  border-radius:var(--radio); background:var(--gris-fondo)}
+.car.chico .slide img{aspect-ratio:16/10}
+.pie{font-size:.84rem; line-height:1.5; color:var(--gris-txt); margin:.55rem 0 0; max-width:42em}
+.tag{display:block; font-size:.68rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--negro); margin-bottom:.18rem}
+.foto-sola{margin:0}
+.foto-sola.chica{max-width:21rem; margin-top:var(--s3)}
+.foto-sola.chica img{aspect-ratio:1/1}
+.car-barra{display:flex; align-items:center; gap:.4rem; margin-top:var(--s2); flex-wrap:wrap}
+.cbtn{width:2.5rem; height:2.5rem; flex:none; display:grid; place-items:center;
+  border:1px solid var(--gris-linea); background:#fff; border-radius:999px; cursor:pointer}
+.cbtn svg{width:1.1rem; height:1.1rem; fill:none; stroke:var(--negro); stroke-width:2.1;
+  stroke-linecap:round; stroke-linejoin:round}
+.cbtn:hover{border-color:var(--negro)}
+.cbtn[disabled]{opacity:.3; cursor:default}
+.pos{font-size:.8rem; font-weight:700; color:var(--gris-txt); margin:0; min-width:3rem; text-align:center; max-width:none}
+.audio{margin-left:auto; display:inline-flex; align-items:center; gap:.4rem; cursor:pointer;
+  font:inherit; font-size:.82rem; font-weight:500; color:var(--rojo);
+  background:#fff; border:1px solid var(--rojo); border-radius:999px; padding:.48rem .78rem}
+.audio svg{width:1rem; height:1rem; fill:currentColor; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
+.audio svg path:last-child{fill:none}
+.audio:hover{background:#FDF2F1}
+.audio[aria-pressed="true"]{background:var(--rojo); color:#fff}
+
+/* ---------------- pasos y listas ---------------- */
+.como{margin-top:var(--s4); border-top:1px solid var(--gris-linea); padding-top:var(--s3)}
+.como summary{cursor:pointer; font-weight:600; color:var(--rojo); list-style:none;
+  display:flex; align-items:center; gap:.5rem; padding:.2rem 0}
+.como summary::-webkit-details-marker{display:none}
+.como summary::before{content:""; width:.6rem; height:.6rem; flex:none;
+  border-right:2.4px solid currentColor; border-bottom:2.4px solid currentColor;
+  transform:rotate(45deg) translateY(-2px); transition:transform .15s}
+.como[open] summary::before{transform:rotate(-135deg) translateY(-2px)}
+.como-cuerpo{padding-top:var(--s2)}
+.pasos{margin:0 0 var(--s3); padding:0; list-style:none; counter-reset:p; max-width:var(--medida)}
+.pasos li{counter-increment:p; position:relative; padding-left:2.1rem; margin-bottom:.5rem}
+.pasos li:last-child{margin-bottom:0}
+.pasos li::before{content:counter(p); position:absolute; left:0; top:.1rem;
+  width:1.5rem; height:1.5rem; display:grid; place-items:center;
+  background:var(--negro); color:#fff; border-radius:999px; font-size:.76rem; font-weight:700}
+.lista{margin:var(--s4) 0 0; padding:0; list-style:none; max-width:var(--medida)}
+.lista li{position:relative; padding-left:1.6rem; margin-bottom:.55rem}
+.lista li:last-child{margin-bottom:0}
+.lista li::before{content:""; position:absolute; left:.1rem; top:.62em;
+  width:.5rem; height:.5rem; background:var(--rojo-vivo); border-radius:999px}
+
+/* ---------------- tarjetas ---------------- */
+.direccion{margin:var(--s4) 0 var(--s4); max-width:none}
+.mapa{display:inline-flex; align-items:center; gap:.45rem; font-weight:500; text-decoration:none;
+  border-bottom:2px solid var(--rojo); padding-bottom:.12rem}
+.mapa:hover{color:var(--negro); border-color:var(--negro)}
+.mapa svg{width:1.05rem; height:1.05rem; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+.dos{display:grid; gap:var(--s3); margin-top:var(--s4); align-items:stretch}
+.tarjeta{display:flex; flex-direction:column; border:1px solid var(--gris-linea);
+  border-radius:10px; padding:var(--s3) 1.1rem var(--s3)}
+.tarjeta .cab-sala{margin-bottom:var(--s2)}
+.tarjeta .car{margin-top:auto; padding-top:var(--s3)}
+
+.sub-t{margin-top:var(--s5)}
+.sub-t h3{font-size:1.12rem}
+.aviso{margin-top:var(--s5); background:var(--gris-fondo); border:1px solid var(--gris-linea);
+  border-radius:10px; padding:var(--s3) 1.1rem}
+.aviso h3{font-size:1.12rem; margin-bottom:var(--s2)}
+.acciones{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:var(--s3); max-width:none}
+.boton{display:inline-block; font:inherit; font-weight:700; font-size:.94rem; cursor:pointer;
+  background:var(--rojo); color:#fff; border:2px solid var(--rojo);
+  border-radius:999px; padding:.58rem 1.05rem; text-decoration:none}
+.boton.sec{background:#fff; color:var(--rojo)}
+.boton:hover{background:var(--negro); border-color:var(--negro); color:#fff}
+.mono{font-size:.88rem; color:var(--gris-txt); margin-top:var(--s3); line-height:1.7}
+.mono a{color:var(--gris-txt); text-decoration:none; border-bottom:1px solid var(--gris-linea)}
+
+.pie-pag{border-top:1px solid var(--gris-linea); padding-block:var(--s4)}
+.pie-pag p{font-size:.84rem; color:var(--gris-txt); margin-bottom:.4rem}
+
+/* ---------------- pantallas grandes ---------------- */
+@media (min-width:760px){
+  body{font-size:1.125rem}
+  :root{--ancho:58rem; --s4:2.5rem; --s5:4rem}
+  .iso{width:2.5rem} .marca-txt{font-size:.84rem} .marca-txt strong{font-size:1.65rem}
+  h3{font-size:1.42rem}
+  .entrada{font-size:1.15rem}
+  .muestra{font-size:1.2rem}
+  .dos{grid-template-columns:1fr 1fr}
+  .sala{padding:var(--s4) var(--s4)}
+  .slide img, .foto-sola img{aspect-ratio:16/10}
+  .tarjeta .slide img{aspect-ratio:4/3}
+  .car.chico .slide{flex:0 0 48%}
+  .foto-sola.chica img{aspect-ratio:4/3}
+  .muestra-fila{grid-template-columns:minmax(0,1fr) 14rem; align-items:start; gap:var(--s5)}
+  .afiche{max-width:none; margin-left:0}
+}
+@media (min-width:1100px){ :root{--ancho:64rem} .muestra-fila{grid-template-columns:minmax(0,1fr) 15rem} }
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pista{scroll-behavior:auto}
+  *{transition-duration:.01ms !important}
+}
+
+/* ---------------- modo oscuro ----------------
+   El tótem es negativo. Si el sistema del visitante está en oscuro,
+   la web se invierte y los dos soportes coinciden. En oscuro el rojo
+   de marca #E74A42 da 4,87:1 sobre el fondo, así que se puede usar
+   el rojo real en lugar del funcional. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --negro:#F2F0ED; --blanco:#0E0E0F;
+    --rojo:#E74A42; --rojo-vivo:#E74A42;
+    --gris-txt:#A9A6A2; --gris-linea:#2C2C2E; --gris-fondo:#161617;
+  }
+  body{background:var(--blanco); color:var(--negro)}
+  .nav{background:rgba(14,14,15,.95)}
+  .lang, .chip, .cbtn, .audio, .boton.sec, .tarjeta, .sala, .aviso{background:var(--blanco)}
+  .lang[aria-current="true"]{background:var(--negro); color:#0E0E0F}
+  .saltar{background:var(--negro); color:#0E0E0F}
+  .pasos li::before{background:var(--negro); color:#0E0E0F}
+  .pic{background:#000}
+  .chip.ojo{border-color:#C9A227; color:#D7B23A}
+  .audio:hover{background:#2A1715}
+  .audio[aria-pressed="true"]{background:var(--rojo); color:#0E0E0F}
+  .boton{color:#0E0E0F}
+  .boton:hover{background:var(--negro); border-color:var(--negro); color:#0E0E0F}
+  .slide img, .foto-sola img, .afiche img{background:var(--gris-fondo)}
+  .ficha > div{border-top-color:var(--negro)}
+}
+
+/* ---------------- área táctil mínima ----------------
+   WCAG 2.2 pide 24 px; la recomendación de uso real es 44. */
+.cbtn{width:2.75rem; height:2.75rem}
+.lang{padding:.55rem .72rem}
+.nav a{padding:.55rem .85rem}
+.audio{padding:.6rem .85rem}
