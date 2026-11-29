@@ -95,8 +95,10 @@ h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
 .sala:first-of-type{margin-top:var(--s4)}
 .muestra{font-weight:600; font-size:1.1rem; letter-spacing:-.018em; margin-bottom:var(--s2)}
 .muestra-fila{display:grid; gap:var(--s3); margin-top:0}
-.afiche{margin:0; max-width:21rem; margin-left:auto}
-.afiche img{width:100%; border-radius:var(--radio); background:var(--gris-fondo)}
+.afiche{margin:0; max-width:15rem}
+.afiche img{width:100%; border-radius:2px; background:var(--gris-fondo);
+  border:1px solid var(--gris-linea)}
+.oscuro .afiche img{border-color:#333336}
 
 /* ---------------- carrusel ---------------- */
 .car{margin:0}
@@ -198,10 +200,10 @@ h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
   .tarjeta .slide img{aspect-ratio:4/3}
   .car.chico .slide{flex:0 0 48%}
   .foto-sola.chica img{aspect-ratio:4/3}
-  .muestra-fila{grid-template-columns:minmax(0,1fr) 14rem; align-items:start; gap:var(--s5)}
-  .afiche{max-width:none; margin-left:0}
+  .muestra-fila{grid-template-columns:minmax(0,1fr) 13rem; align-items:start; gap:var(--s5)}
+  .afiche{max-width:none}
 }
-@media (min-width:1100px){ :root{--ancho:64rem} .muestra-fila{grid-template-columns:minmax(0,1fr) 15rem} }
+@media (min-width:1100px){ :root{--ancho:64rem} .muestra-fila{grid-template-columns:minmax(0,1fr) 14rem} }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
