@@ -1,14 +1,13 @@
 /* MuMi · guía accesible
    Paleta: negro #060606, blanco #FFFFFF, rojo de marca #E74A42,
    rojo funcional #C83F3A (4,98:1 sobre blanco, cumple WCAG AA).
-   Open Runde: poné los .woff2 en tipos/ y descomentá los tres bloques. */
+   Tipografía Open Runde, la misma del tótem. */
 
-/* Open Runde — quitá esta línea de arriba y el cierre de abajo para activarla
+/* Open Runde — Lauri Kern, licencia SIL OFL 1.1 (ver tipos/LICENSE-OpenRunde.txt) */
 @font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Open Runde";src:url("tipos/OpenRunde-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-*/
 
 :root{
   --negro:#060606; --blanco:#fff;
@@ -215,27 +214,27 @@ h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
    la web se invierte y los dos soportes coinciden. En oscuro el rojo
    de marca #E74A42 da 4,87:1 sobre el fondo, así que se puede usar
    el rojo real en lugar del funcional. */
-@media (prefers-color-scheme: dark){
-  :root{
-    --negro:#F2F0ED; --blanco:#0E0E0F;
+/* ---------------- modo oscuro ----------------
+   El tótem es negativo. La web sigue al sistema y además deja
+   elegir a mano, porque no todo el mundo quiere lo mismo: en
+   oscuro el rojo de marca #E74A42 da 4,87:1 y se puede usar tal cual. */
+.oscuro{--negro:#F2F0ED; --blanco:#0E0E0F;
     --rojo:#E74A42; --rojo-vivo:#E74A42;
-    --gris-txt:#A9A6A2; --gris-linea:#2C2C2E; --gris-fondo:#161617;
-  }
-  body{background:var(--blanco); color:var(--negro)}
-  .nav{background:rgba(14,14,15,.95)}
-  .lang, .chip, .cbtn, .audio, .boton.sec, .tarjeta, .sala, .aviso{background:var(--blanco)}
-  .lang[aria-current="true"]{background:var(--negro); color:#0E0E0F}
-  .saltar{background:var(--negro); color:#0E0E0F}
-  .pasos li::before{background:var(--negro); color:#0E0E0F}
-  .pic{background:#000}
-  .chip.ojo{border-color:#C9A227; color:#D7B23A}
-  .audio:hover{background:#2A1715}
-  .audio[aria-pressed="true"]{background:var(--rojo); color:#0E0E0F}
-  .boton{color:#0E0E0F}
-  .boton:hover{background:var(--negro); border-color:var(--negro); color:#0E0E0F}
-  .slide img, .foto-sola img, .afiche img{background:var(--gris-fondo)}
-  .ficha > div{border-top-color:var(--negro)}
-}
+    --gris-txt:#A9A6A2; --gris-linea:#2C2C2E; --gris-fondo:#161617;}
+.oscuro body{background:var(--blanco); color:var(--negro)}
+.oscuro .nav{background:rgba(14,14,15,.95)}
+.oscuro .lang, .oscuro .chip, .oscuro .cbtn, .oscuro .audio, .oscuro .boton.sec, .oscuro .tarjeta, .oscuro .sala, .oscuro .aviso{background:var(--blanco)}
+.oscuro .lang[aria-current="true"]{background:var(--negro); color:#0E0E0F}
+.oscuro .saltar{background:var(--negro); color:#0E0E0F}
+.oscuro .pasos li::before{background:var(--negro); color:#0E0E0F}
+.oscuro .pic{background:#000}
+.oscuro .chip.ojo{border-color:#C9A227; color:#D7B23A}
+.oscuro .audio:hover{background:#2A1715}
+.oscuro .audio[aria-pressed="true"]{background:var(--rojo); color:#0E0E0F}
+.oscuro .boton{color:#0E0E0F}
+.oscuro .boton:hover{background:var(--negro); border-color:var(--negro); color:#0E0E0F}
+.oscuro .slide img, .oscuro .foto-sola img, .oscuro .afiche img{background:var(--gris-fondo)}
+.oscuro .ficha > div{border-top-color:var(--negro)}
 
 /* ---------------- área táctil mínima ----------------
    WCAG 2.2 pide 24 px; la recomendación de uso real es 44. */
@@ -243,3 +242,15 @@ h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
 .lang{padding:.55rem .72rem}
 .nav a{padding:.55rem .85rem}
 .audio{padding:.6rem .85rem}
+
+
+/* conmutador de modo */
+.tema{display:grid; place-items:center; width:2.4rem; height:2.4rem; flex:none; cursor:pointer;
+  border:1px solid var(--gris-linea); background:#fff; border-radius:var(--radio); color:var(--gris-txt)}
+.oscuro .tema{background:var(--blanco)}
+.tema:hover{border-color:var(--negro); color:var(--negro)}
+.tema svg{width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:1.9;
+  stroke-linecap:round; stroke-linejoin:round}
+.tema .sol{display:none}
+.oscuro .tema .sol{display:block}
+.oscuro .tema .luna{display:none}

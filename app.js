@@ -138,10 +138,29 @@
       else b.removeAttribute("aria-current");
     });
     refrescarAudio();
+    pintarTema();
     try { localStorage.setItem("mumi-idioma", l); } catch (e) {}
   }
   document.querySelectorAll(".lang").forEach(function (b) {
     b.addEventListener("click", function () { aplicar(b.dataset.lang); });
+  });
+
+  /* ---------- modo claro / oscuro ---------- */
+  var ETIQ = { es:{o:"Modo oscuro", c:"Modo claro"},
+               en:{o:"Dark mode",   c:"Light mode"},
+               pt:{o:"Modo escuro", c:"Modo claro"} };
+  var btnT = document.querySelector("[data-tema]");
+  function pintarTema() {
+    if (!btnT) return;
+    var oscuro = document.documentElement.classList.contains("oscuro");
+    var e = ETIQ[idioma] || ETIQ.es;
+    btnT.setAttribute("aria-label", oscuro ? e.c : e.o);
+  }
+  if (btnT) btnT.addEventListener("click", function () {
+    var oscuro = !document.documentElement.classList.contains("oscuro");
+    document.documentElement.classList.toggle("oscuro", oscuro);
+    try { localStorage.setItem("mumi-tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
+    pintarTema();
   });
 
   /* ---------- copiar correo ---------- */
@@ -165,6 +184,7 @@
 
   /* ---------- arranque ---------- */
   document.querySelectorAll("[data-car]").forEach(initCar);
+  pintarTema();
   cargarVoces();
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = cargarVoces;
   var guardado = null;
