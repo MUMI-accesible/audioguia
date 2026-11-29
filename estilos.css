@@ -231,9 +231,10 @@ h5{font-size:1.02rem; font-weight:600; margin:var(--s3) 0 var(--s1)}
 .oscuro .pasos li::before{background:var(--negro); color:#0E0E0F}
 .oscuro .pic{background:#000}
 .oscuro .chip.ojo{border-color:#C9A227; color:#D7B23A}
-.oscuro .audio:hover{background:#2A1715}
+.oscuro .audio:hover{background:#1A100F}
 .oscuro .audio[aria-pressed="true"]{background:var(--rojo); color:#0E0E0F}
 .oscuro .boton{color:#0E0E0F}
+.oscuro .boton.sec{color:var(--rojo); border-color:var(--rojo)}
 .oscuro .boton:hover{background:var(--negro); border-color:var(--negro); color:#0E0E0F}
 .oscuro .slide img, .oscuro .foto-sola img, .oscuro .afiche img{background:var(--gris-fondo)}
 .oscuro .ficha > div{border-top-color:var(--negro)}
