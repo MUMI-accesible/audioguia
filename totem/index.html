@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tótem MuMi · Grupo 02</title>
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --dim:#8A8F96; --rule:#2A2D33;
+    --S:150px;            /* lado del triángulo */
+    --H:560px;            /* alto de la cara */
+    --A:43.3px;           /* apotema = S * 0.288675 */
+    --Z:-21.65px;         /* desplazamiento de la tapa = -S * 0.14434 */
+    --T:129.9px;          /* alto del triángulo = S * 0.866 */
+  }
+  @media (max-width:860px){
+    :root{ --S:112px; --H:418px; --A:32.3px; --Z:-16.2px; --T:97px; }
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg)}
+  body{
+    margin:0; color:var(--fg); min-height:100vh;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:70rem; margin:0 auto; padding:1.6rem 1.4rem 3.5rem}
+
+  .marca{font-weight:700; font-size:1.05rem; letter-spacing:-.01em}
+  header{display:flex; justify-content:space-between; align-items:baseline; gap:1rem}
+  .curso{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+
+  h1{font-size:2rem; font-weight:700; letter-spacing:-.025em; margin:3.5rem 0 .2rem}
+  .grupo{color:var(--dim); font-size:.95rem; margin:0}
+
+  .barra{display:flex; flex-wrap:wrap; gap:.6rem; margin:2rem 0 .5rem}
+  button{
+    font:inherit; font-size:.85rem; color:var(--fg); background:transparent;
+    border:1px solid var(--rule); border-radius:999px; padding:.45rem 1rem;
+    cursor:pointer; min-height:40px;
+  }
+  button:hover{border-color:var(--fg)}
+  button:focus-visible{outline:2px solid #fff; outline-offset:2px}
+  button[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem}
+  @media (max-width:860px){ .duo{grid-template-columns:1fr; gap:2rem} }
+
+  .escena{
+    position:relative; height:calc(var(--H) + 170px);
+    perspective:1900px; display:flex; align-items:center; justify-content:center;
+    cursor:grab; touch-action:pan-y; user-select:none;
+  }
+  .escena:active{cursor:grabbing}
+  .escena::before{
+    content:""; position:absolute; left:50%; top:50%;
+    width:calc(var(--S) * 4.2); height:calc(var(--H) * 1.15);
+    transform:translate(-50%,-50%); pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,255,255,.085), rgba(255,255,255,0) 100%);
+  }
+  .pivote{
+    position:relative; width:var(--S); height:var(--H);
+    transform-style:preserve-3d;
+    transform:rotateX(-11deg) rotateY(var(--ry,-28deg));
+  }
+  .caraT{
+    position:absolute; inset:0; width:var(--S); height:var(--H);
+    background-size:100% 100%; background-color:#141414;
+    backface-visibility:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;
+  }
+  .caraT::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 24%);
+  }
+  .f0{transform:rotateY(0deg)   translateZ(var(--A))}
+  .f1{transform:rotateY(120deg) translateZ(var(--A))}
+  .f2{transform:rotateY(240deg) translateZ(var(--A))}
+  .tapa{
+    position:absolute; left:50%; width:var(--S); height:var(--T);
+    clip-path:polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .arriba{
+    top:0; transform:translate(-50%,-50%) translateZ(var(--Z)) rotateX(90deg);
+    background:linear-gradient(200deg,#5E636C 0%,#3E434B 55%,#2B2E35 100%);
+  }
+  .abajo{
+    top:100%; transform:translate(-50%,-50%) translateZ(var(--Z)) rotateX(90deg);
+    background:#050506;
+  }
+
+  .pie{text-align:center; margin:.2rem 0 0}
+  .pie b{display:block; font-size:.95rem; font-weight:600}
+  .pie span{font-size:.82rem; color:var(--dim)}
+
+  .medidas{
+    margin-top:3rem; border-top:1px solid var(--rule); padding-top:1rem;
+    font-size:.8rem; color:var(--dim);
+    display:flex; flex-wrap:wrap; gap:1.6rem;
+  }
+  .medidas b{color:var(--fg); font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="marca">MuMi</span>
+  <span class="curso">DCV2 · LDCV · FADU</span>
+</header>
+
+<h1>Tótem MuMi</h1>
+<p class="grupo">Grupo 02</p>
+
+<div class="barra">
+  <button type="button" id="girar" aria-pressed="true">Girar solo</button>
+  <button type="button" id="reset">Vista inicial</button>
+</div>
+
+<div class="duo">
+  <div>
+    <div class="escena">
+      <div class="pivote">
+        <div class="tapa arriba"></div>
+        <div class="caraT f0" style="background-image:url('img/cara2_bienvenida_pb.jpg')"></div>
+        <div class="caraT f1" style="background-image:url('img/cara1_central.jpg')"></div>
+        <div class="caraT f2" style="background-image:url('img/cara3_comunitaria.jpg')"></div>
+        <div class="tapa abajo"></div>
+      </div>
+    </div>
+    <p class="pie"><b>Planta baja</b><span>Bienvenida · Sala Central · Sala Comunitaria</span></p>
+  </div>
+
+  <div>
+    <div class="escena">
+      <div class="pivote">
+        <div class="tapa arriba"></div>
+        <div class="caraT f0" style="background-image:url('img/cara6_bienvenida_ss.jpg')"></div>
+        <div class="caraT f1" style="background-image:url('img/cara4_participativa.jpg')"></div>
+        <div class="caraT f2" style="background-image:url('img/cara5_muralla.jpg')"></div>
+        <div class="tapa abajo"></div>
+      </div>
+    </div>
+    <p class="pie"><b>Subsuelo</b><span>Estás en el subsuelo · Sala Participativa · Muralla Abierta</span></p>
+  </div>
+</div>
+
+<div class="medidas">
+  <span><b>80 cm</b> de alto</span>
+  <span><b>20 cm</b> de lado</span>
+  <span>prisma triangular equilátero</span>
+  <span>arrastrá para girar</span>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var pivotes = Array.prototype.slice.call(document.querySelectorAll(".pivote"));
+  var btnGirar = document.getElementById("girar");
+  var btnReset = document.getElementById("reset");
+  var INICIAL = 332;
+  var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ang = INICIAL, girando = !quieto, ultimo = 0;
+
+  function pintar(){
+    var v = ang.toFixed(1) + "deg";
+    pivotes.forEach(function(p){ p.style.setProperty("--ry", v); });
+  }
+  function marcar(){
+    btnGirar.setAttribute("aria-pressed", girando ? "true" : "false");
+  }
+  function frenar(){ girando = false; marcar(); }
+
+  function bucle(t){
+    if(girando){
+      if(ultimo) ang += (t - ultimo) * 0.020;
+      ultimo = t;
+      pintar();
+    } else ultimo = t;
+    requestAnimationFrame(bucle);
+  }
+  requestAnimationFrame(bucle);
+
+  btnGirar.addEventListener("click", function(){ girando = !girando; marcar(); });
+  btnReset.addEventListener("click", function(){ ang = INICIAL; frenar(); pintar(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".escena"), function(esc){
+    var x0 = null, a0 = 0;
+    esc.addEventListener("pointerdown", function(e){
+      x0 = e.clientX; a0 = ang; frenar();
+      esc.setPointerCapture(e.pointerId);
+    });
+    esc.addEventListener("pointermove", function(e){
+      if(x0 === null) return;
+      ang = a0 + (e.clientX - x0) * 0.45;
+      pintar();
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){
+      esc.addEventListener(ev, function(){ x0 = null; });
+    });
+  });
+
+  marcar();
+  pintar();
+})();
+</script>
+</body>
+</html>
